@@ -1,6 +1,7 @@
 package victor.testing.mutation;
 
 import lombok.NonNull;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -16,23 +17,48 @@ class CustomerValidatorTest {
             .setAddress(new Address()
                     .setCity("::city::"));
   }
+  Customer customer = aValidCustomer();
+  // morala: Nu te jena să lași pe câmpuri gunoi, datele. Că îți dă oricum recreere de instanță pentru testul următor.
+
+  public CustomerValidatorTest() {
+    System.out.println("pt fiecare @Test +1 instanta");
+  }
 
   @Test
   void valid() {
-    Customer aCustomer = aValidCustomer();
-    validator.validate(aCustomer);
+    validator.validate(customer);
   }
 
   @Test
   void invalidName() {
-    Customer aCustomer = aValidCustomer().setName(null);
+    customer.setName(null);
 
-    // NICIODATA LA BIROU nu folosi asssssertiile din org.junit.Assert:
-    assertThatExceptionOfType(IllegalArgumentException.class).isThrownBy(() -> validator.validate(aCustomer));
-
-    // ci AssertJ
-    assertThatThrownBy(() -> validator.validate(aCustomer))
+    assertThatThrownBy(() -> validator.validate(customer))
             .isInstanceOf(IllegalArgumentException.class);
   }
+
+    @Test
+    void invalidEmail() {
+        customer.setEmail(null);
+
+        assertThatThrownBy(() -> validator.validate(customer))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void invalidCity() {
+        customer.getAddress().setCity(null);
+
+        assertThatThrownBy(() -> validator.validate(customer))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void invalidCityTooShort() {
+        customer.getAddress().setCity("ab");
+
+        assertThatThrownBy(() -> validator.validate(customer))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 
 }
