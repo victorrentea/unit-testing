@@ -29,7 +29,7 @@ import static victor.testing.spring.entity.ProductCategory.HOME;
 import static victor.testing.spring.entity.ProductCategory.UNCATEGORIZED;
 
 @ExtendWith(MockitoExtension.class)
-public class ProductServiceAIGenTest {
+class ProductServiceAIGenTest {
   static final long PRODUCT_ID = 123L;
   static final String PRODUCT_NAME = "name";
 

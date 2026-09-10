@@ -20,21 +20,21 @@ public class UUIDExtensionTest {
     // in prod
     UUID uuid = UUID.randomUUID();
 
-    assertThat(uuid.toString()).isEqualTo(UUID1);
+    assertThat(uuid).hasToString(UUID1);
   }
 
   @Test
   void returnsSame_repeat() {
-    assertThat(UUID.randomUUID().toString()).isEqualTo(UUID1);
-    assertThat(UUID.randomUUID().toString()).isEqualTo(UUID1);
+    assertThat(UUID.randomUUID()).hasToString(UUID1);
+    assertThat(UUID.randomUUID()).hasToString(UUID1);
   }
 
   @Test
   void returnsSequence() {
     uuidExtension.add(UUID2);
 
-    assertThat(UUID.randomUUID().toString()).isEqualTo(UUID1);
-    assertThat(UUID.randomUUID().toString()).isEqualTo(UUID2);
+    assertThat(UUID.randomUUID()).hasToString(UUID1);
+    assertThat(UUID.randomUUID()).hasToString(UUID2);
   }
 
 }
